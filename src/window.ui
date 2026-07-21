@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="MockimageWindow" parent="AdwApplicationWindow">
+    <property name="title" translatable="yes">MockImage</property>
+    <property name="default-width">900</property>
+    <property name="default-height">650</property>
+    <property name="content">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar">
+            <property name="title-widget">
+              <object class="AdwViewSwitcherTitle" id="switcher_title">
+                <property name="stack">view_stack</property>
+                <property name="title">MockImage</property>
+              </object>
+            </property>
+            <child type="end">
+              <object class="GtkMenuButton">
+                <property name="primary">True</property>
+                <property name="icon-name">open-menu-symbolic</property>
+                <property name="tooltip-text" translatable="yes">Main Menu</property>
+                <property name="menu-model">primary_menu</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <property name="content">
+          <object class="AdwViewStack" id="view_stack">
+            <child>
+              <object class="AdwViewStackPage">
+                <property name="name">convert</property>
+                <property name="title" translatable="yes">Convert</property>
+                <property name="icon-name">image-x-generic-symbolic</property>
+                <property name="child">
+                  <object class="MockimageConvertPage" id="convert_page"/>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwViewStackPage">
+                <property name="name">resize</property>
+                <property name="title" translatable="yes">Resize</property>
+                <property name="icon-name">zoom-fit-best-symbolic</property>
+                <property name="child">
+                  <object class="MockimageResizePage" id="resize_page"/>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwViewStackPage">
+                <property name="name">crop</property>
+                <property name="title" translatable="yes">Crop</property>
+                <property name="icon-name">crop-symbolic</property>
+                <property name="child">
+                  <object class="MockimageCropPage" id="crop_page"/>
+                </property>
+              </object>
+            </child>
+          </object>
+        </property>
+        <child type="bottom">
+          <object class="AdwViewSwitcherBar" id="switcher_bar">
+            <property name="stack">view_stack</property>
+            <binding name="reveal">
+              <lookup name="title-visible">switcher_title</lookup>
+            </binding>
+          </object>
+        </child>
+      </object>
+    </property>
+  </template>
+  <menu id="primary_menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Preferences</attribute>
+        <attribute name="action">app.preferences</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Keyboard Shortcuts</attribute>
+        <attribute name="action">app.shortcuts</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_About MockImage</attribute>
+        <attribute name="action">app.about</attribute>
+      </item>
+    </section>
+  </menu>
+</interface>

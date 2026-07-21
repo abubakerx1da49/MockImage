@@ -1,0 +1,8 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+data/x1da49.com.MockImage.desktop.in
+data/x1da49.com.MockImage.metainfo.xml.in
+data/x1da49.com.MockImage.gschema.xml
+src/main.py
+src/window.py
+src/window.ui

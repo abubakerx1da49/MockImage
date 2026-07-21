@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/x1da49/com/MockImage">
+    <file preprocess="xml-stripblanks">window.ui</file>
+    <file preprocess="xml-stripblanks">convert-page.ui</file>
+    <file preprocess="xml-stripblanks">resize-page.ui</file>
+    <file preprocess="xml-stripblanks">crop-page.ui</file>
+    <file preprocess="xml-stripblanks">shortcuts-dialog.ui</file>
+  </gresource>
+</gresources>

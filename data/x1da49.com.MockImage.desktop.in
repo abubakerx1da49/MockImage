@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=MockImage
+Exec=mockimage
+Icon=x1da49.com.MockImage
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords=GTK;
+StartupNotify=true
+DBusActivatable=true

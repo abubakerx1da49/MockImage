@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=x1da49.com.MockImage
+Exec=@bindir@/mockimage --gapplication-service

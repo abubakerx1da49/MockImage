@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="MockimageCropPage" parent="GtkBox">
+    <property name="orientation">vertical</property>
+    <property name="hexpand">True</property>
+    <property name="vexpand">True</property>
+    <child>
+      <object class="GtkStack" id="crop_state_stack">
+        <child>
+          <object class="GtkStackPage">
+            <property name="name">empty</property>
+            <property name="child">
+              <object class="AdwStatusPage" id="crop_empty_page">
+                <property name="icon-name">crop-symbolic</property>
+                <property name="title" translatable="yes">No Images Selected</property>
+                <property name="description" translatable="yes">Select or drag and drop images to crop them.</property>
+                <child>
+                  <object class="GtkButton" id="crop_select_btn_empty">
+                    <property name="label" translatable="yes">Select Images…</property>
+                    <property name="halign">center</property>
+                    <style>
+                      <class name="suggested-action"/>
+                      <class name="pill"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkStackPage">
+            <property name="name">loaded</property>
+            <property name="child">
+              <object class="GtkBox">
+                <property name="orientation">horizontal</property>
+                <property name="spacing">18</property>
+                <property name="margin-start">18</property>
+                <property name="margin-end">18</property>
+                <property name="margin-top">18</property>
+                <property name="margin-bottom">18</property>
+                <property name="hexpand">True</property>
+                <property name="vexpand">True</property>
+                <child>
+                  <object class="GtkFrame">
+                    <property name="hexpand">True</property>
+                    <property name="vexpand">True</property>
+                    <style>
+                      <class name="card"/>
+                    </style>
+                    <property name="child">
+                      <object class="GtkDrawingArea" id="crop_area">
+                        <property name="hexpand">True</property>
+                        <property name="vexpand">True</property>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">8</property>
+                    <property name="width-request">320</property>
+                    <property name="hexpand">False</property>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Select Image</property>
+                        <child>
+                          <object class="AdwComboRow" id="crop_image_select_row">
+                            <property name="title" translatable="yes">Active Image</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="orientation">horizontal</property>
+                        <property name="spacing">6</property>
+                        <child>
+                          <object class="GtkButton" id="crop_add_btn">
+                            <property name="label" translatable="yes">Add…</property>
+                            <property name="icon-name">list-add-symbolic</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkBox">
+                            <property name="hexpand">True</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="crop_clear_btn">
+                            <property name="label" translatable="yes">Clear</property>
+                            <property name="icon-name">edit-clear-symbolic</property>
+                            <style>
+                              <class name="destructive-action"/>
+                            </style>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Crop Options</property>
+                        <child>
+                          <object class="AdwComboRow" id="crop_aspect_row">
+                            <property name="title" translatable="yes">Aspect Ratio</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwActionRow" id="crop_dims_row">
+                            <property name="title" translatable="yes">Dimensions (px)</property>
+                            <property name="subtitle">0 x 0</property>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="AdwPreferencesGroup">
+                        <property name="title" translatable="yes">Output Folder</property>
+                        <child>
+                          <object class="AdwActionRow" id="crop_dest_row">
+                            <property name="title" translatable="yes">Target Folder</property>
+                            <child>
+                              <object class="GtkButton" id="crop_dest_btn">
+                                <property name="label" translatable="yes">Choose Folder…</property>
+                                <property name="valign">center</property>
+                                <property name="icon-name">folder-open-symbolic</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">8</property>
+                        <property name="vexpand">True</property>
+                        <property name="valign">end</property>
+                        <child>
+                          <object class="GtkProgressBar" id="crop_progress">
+                            <property name="visible">False</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkLabel" id="crop_status_lbl">
+                            <property name="visible">False</property>
+                            <property name="justify">center</property>
+                            <property name="wrap">True</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="crop_start_btn">
+                            <property name="label" translatable="yes">Crop Image</property>
+                            <style>
+                              <class name="suggested-action"/>
+                            </style>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>

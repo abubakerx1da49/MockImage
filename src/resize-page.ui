@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="MockimageResizePage" parent="GtkBox">
+    <property name="orientation">vertical</property>
+    <property name="hexpand">True</property>
+    <property name="vexpand">True</property>
+    <child>
+      <object class="GtkStack" id="resize_state_stack">
+        <child>
+          <object class="GtkStackPage">
+            <property name="name">empty</property>
+            <property name="child">
+              <object class="AdwStatusPage" id="resize_empty_page">
+                <property name="icon-name">zoom-fit-best-symbolic</property>
+                <property name="title" translatable="yes">No Images Selected</property>
+                <property name="description" translatable="yes">Select or drag and drop images to resize them.</property>
+                <child>
+                  <object class="GtkButton" id="resize_select_btn_empty">
+                    <property name="label" translatable="yes">Select Images…</property>
+                    <property name="halign">center</property>
+                    <style>
+                      <class name="suggested-action"/>
+                      <class name="pill"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkStackPage">
+            <property name="name">loaded</property>
+            <property name="child">
+              <object class="GtkBox">
+                <property name="orientation">horizontal</property>
+                <property name="spacing">18</property>
+                <property name="margin-start">18</property>
+                <property name="margin-end">18</property>
+                <property name="margin-top">18</property>
+                <property name="margin-bottom">18</property>
+                <child>
+                  <object class="GtkBox">
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">8</property>
+                    <property name="width-request">320</property>
+                    <child>
+                      <object class="GtkScrolledWindow">
+                        <property name="vexpand">True</property>
+                        <property name="hexpand">True</property>
+                        <property name="child">
+                          <object class="GtkListBox" id="resize_list_box">
+                            <property name="selection-mode">none</property>
+                            <style>
+                              <class name="boxed-list"/>
+                            </style>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="orientation">horizontal</property>
+                        <property name="spacing">6</property>
+                        <child>
+                          <object class="GtkButton" id="resize_add_btn">
+                            <property name="label" translatable="yes">Add…</property>
+                            <property name="icon-name">list-add-symbolic</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkBox">
+                            <property name="hexpand">True</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="resize_clear_btn">
+                            <property name="label" translatable="yes">Clear</property>
+                            <property name="icon-name">edit-clear-symbolic</property>
+                            <style>
+                              <class name="destructive-action"/>
+                            </style>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkScrolledWindow">
+                    <property name="hexpand">True</property>
+                    <property name="vexpand">True</property>
+                    <property name="child">
+                      <object class="GtkBox">
+                        <property name="orientation">vertical</property>
+                        <property name="spacing">18</property>
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <property name="title" translatable="yes">Resize Options</property>
+                            <child>
+                              <object class="AdwComboRow" id="resize_mode_row">
+                                <property name="title" translatable="yes">Resize Mode</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwActionRow" id="resize_width_row">
+                                <property name="title" translatable="yes">Width (px)</property>
+                                <child>
+                                  <object class="GtkSpinButton" id="resize_width_spin">
+                                    <property name="valign">center</property>
+                                    <property name="numeric">True</property>
+                                    <property name="adjustment">
+                                      <object class="GtkAdjustment">
+                                        <property name="lower">1</property>
+                                        <property name="upper">99999</property>
+                                        <property name="value">1920</property>
+                                        <property name="step-increment">1</property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwActionRow" id="resize_height_row">
+                                <property name="title" translatable="yes">Height (px)</property>
+                                <child>
+                                  <object class="GtkSpinButton" id="resize_height_spin">
+                                    <property name="valign">center</property>
+                                    <property name="numeric">True</property>
+                                    <property name="adjustment">
+                                      <object class="GtkAdjustment">
+                                        <property name="lower">1</property>
+                                        <property name="upper">99999</property>
+                                        <property name="value">1080</property>
+                                        <property name="step-increment">1</property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwActionRow" id="resize_aspect_row">
+                                <property name="title" translatable="yes">Keep Aspect Ratio</property>
+                                <child>
+                                  <object class="GtkSwitch" id="resize_aspect_switch">
+                                    <property name="valign">center</property>
+                                    <property name="active">True</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwActionRow" id="resize_scale_row">
+                                <property name="title" translatable="yes">Scale (%)</property>
+                                <property name="visible">False</property>
+                                <child>
+                                  <object class="GtkSpinButton" id="resize_scale_spin">
+                                    <property name="valign">center</property>
+                                    <property name="numeric">True</property>
+                                    <property name="adjustment">
+                                      <object class="GtkAdjustment">
+                                        <property name="lower">1</property>
+                                        <property name="upper">1000</property>
+                                        <property name="value">50</property>
+                                        <property name="step-increment">1</property>
+                                      </object>
+                                    </property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwActionRow" id="resize_size_row">
+                                <property name="title" translatable="yes">Target File Size</property>
+                                <property name="visible">False</property>
+                                <child>
+                                  <object class="GtkBox">
+                                    <property name="spacing">6</property>
+                                    <property name="valign">center</property>
+                                    <child>
+                                      <object class="GtkSpinButton" id="resize_size_spin">
+                                        <property name="numeric">True</property>
+                                        <property name="adjustment">
+                                          <object class="GtkAdjustment">
+                                            <property name="lower">1</property>
+                                            <property name="upper">1048576</property>
+                                            <property name="value">500</property>
+                                            <property name="step-increment">1</property>
+                                          </object>
+                                        </property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkComboBoxText" id="resize_size_unit">
+                                        <items>
+                                          <item id="kb" translatable="yes">KB</item>
+                                          <item id="mb" translatable="yes">MB</item>
+                                        </items>
+                                        <property name="active">0</property>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="AdwActionRow" id="resize_quality_row">
+                                <property name="title" translatable="yes">Quality</property>
+                                <child>
+                                  <object class="GtkBox">
+                                    <property name="spacing">12</property>
+                                    <property name="valign">center</property>
+                                    <child>
+                                      <object class="GtkScale" id="resize_quality_scale">
+                                        <property name="draw-value">False</property>
+                                        <property name="adjustment">
+                                          <object class="GtkAdjustment">
+                                            <property name="lower">1</property>
+                                            <property name="upper">100</property>
+                                            <property name="value">85</property>
+                                            <property name="step-increment">1</property>
+                                          </object>
+                                        </property>
+                                        <property name="width-request">150</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkLabel" id="resize_quality_val_lbl">
+                                        <property name="label">85%</property>
+                                        <property name="width-request">40</property>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="AdwPreferencesGroup">
+                            <property name="title" translatable="yes">Output Folder</property>
+                            <child>
+                              <object class="AdwActionRow" id="resize_dest_row">
+                                <property name="title" translatable="yes">Target Folder</property>
+                                <child>
+                                  <object class="GtkButton" id="resize_dest_btn">
+                                    <property name="label" translatable="yes">Choose Folder…</property>
+                                    <property name="valign">center</property>
+                                    <property name="icon-name">folder-open-symbolic</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkBox">
+                            <property name="orientation">vertical</property>
+                            <property name="spacing">8</property>
+                            <child>
+                              <object class="GtkProgressBar" id="resize_progress">
+                                <property name="visible">False</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="resize_status_lbl">
+                                <property name="visible">False</property>
+                                <property name="justify">center</property>
+                                <property name="wrap">True</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkButton" id="resize_start_btn">
+                                <property name="label" translatable="yes">Resize Images</property>
+                                <style>
+                                  <class name="suggested-action"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+              </object>
+            </property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>
